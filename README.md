@@ -33,7 +33,7 @@ On macOS / Linux, install system GDAL/PROJ as needed, or use conda-forge. CPU-fi
 
 Run the minimal local dashboard with `pip install -e '.[ui]' && streamlit run app/Home.py`; it deliberately shows **no event results** until verified artifact paths exist.
 
-Read `docs/IMPLEMENTATION_RUNBOOK.md` **before** asking Claude/Codex to modify anything. Five role prompts are in `prompts/P1_*.md` through `prompts/P5_*.md`. Copy `AGENTS.md` and `CLAUDE.md` as-is into your shared GitHub repo.
+Read `docs/IMPLEMENTATION_RUNBOOK.md` **before** asking Claude/Codex to modify anything. Five role prompts are in `prompts/P1_*.md` through `prompts/P5_*.md`. Keep `AGENTS.md` at the repo root so Codex and Claude Code share the same collaboration and scientific-integrity rules.
 
 **Source availability, licenses, timestamp leakage, multi-node allocation and benchmark integrity must be verified before judge-facing use.**
 
@@ -53,7 +53,7 @@ python scripts/stitch.py --manifest data/manifests/tiles.json --worker-dir outpu
 
 ```bash
 python scripts/discover_stac.py --collections
-python scripts/discover_stac.py --collection VERIFIED_L1C_COLLECTION --aoi config/aois/VERIFIED.geojson --out data/manifests/stac_rasuwa.json
+python scripts/discover_stac.py --collection VERIFIED_L1C_COLLECTION --aoi /path/to/verified_aoi.geojson --out data/manifests/stac_rasuwa.json
 python scripts/download_assets.py --manifest data/manifests/reviewed_downloads_private.json --dest data/raw/downloads --out data/manifests/download_audit_private.json --dry-run
 python scripts/exposure.py --mask outputs/stitched/observed_water.tif --buildings data/processed/buildings.gpkg --roads data/processed/roads.gpkg --osm-date VERIFIED_OSM_SNAPSHOT --out outputs/stitched/exposure_summary.json --polygons-out outputs/stitched/model_water.geojson
 ```
